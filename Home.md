@@ -10,10 +10,10 @@ The "M" version of MobvistaSDK.
 * 2.AppWall.With one click of the entrance image, the App Wall will show automatically
 * 3.Integrated with Facebook's advertising of native
 * 4.Integrated with Applovin video ads, Integrated with NativeX video ads
-* 5.RewardVideo access, provide reward video display, will full screen display video ads, and notice the content of the developers about reward at the end of the display
+* 5.RewardVideo, provide reward video ad format, which will display full-screen video ads. It will notice developers about the content of rewards when the video dismissed.
 * **6.The iOS Version should be 7 or above**
 * 7.Using M-SDK will make your app size 1MB larger; 2MB larger if both the M-SDK and the Facebook SDK are integrated
-* 8.After the test, 1.4MB larger if both the M-SDK and the Applovin SDK are integrated; 1.4MB larger if both the M-SDK and the NativeX SDK are integrated
+* 8.After the test, the final IPA will be 1.4MB larger if both the M-SDK and the Applovin SDK are integrated; 1.4MB larger if both the M-SDK and the NativeX SDK are integrated
 
 
 ## Preparation
@@ -209,8 +209,8 @@ MVWallAdManager *adManager = [[MVWallAdManager alloc] initWithUnitID:unitid_wall
 * 2.`#import <MVSDK/MVRewardAdManager.h> #import <MVSDK/MVRewardAdInfo.h>`
 * 3.Init MVRewardAdManager, using `+ (nonnull instancetype)sharedInstance`
 * 4.Call `- (void)loadVideo:(nonnull NSString *)unitId delegate:(nullable id <MVRewardAdLoadDelegate>)delegate` method in MVSDK to request video ads
-* 5.Whether video ads have downloaded successfully by calling `- (BOOL)isVideoReadyToPlay:(nonnull NSString *)unitId` method, if successful please display video ads using `- (void)showVideo:(nonnull NSString *)unitId withRewardId:(nonnull NSString *)rewardId delegate:(nullable id <MVRewardAdShowDelegate>)delegate viewController:(nonnull UIViewController*)viewController`, if failed please give up the video display
-* 6.Get reward information(MVRewardAdInfo) by MVRewardAdShowDelegate, rewarding users by MVRewardAdInfo of `- (void)onVideoAdDismissed:(nullable NSString *)unitId withConverted:(BOOL)converted withRewardInfo:(nullable MVRewardAdInfo *)rewardInfo`
+* 5.Check whether there is a reward video ready to play by calling `- (BOOL)isVideoReadyToPlay:(nonnull NSString *)unitId` method, if YES please display the video ad using `- (void)showVideo:(nonnull NSString *)unitId withRewardId:(nonnull NSString *)rewardId delegate:(nullable id <MVRewardAdShowDelegate>)delegate viewController:(nonnull UIViewController*)viewController`, if NO you should give up this opportunity to display the ad.
+* 6.Get reward information(MVRewardAdInfo) by MVRewardAdShowDelegate `- (void)onVideoAdDismissed:(nullable NSString *)unitId withConverted:(BOOL)converted withRewardInfo:(nullable MVRewardAdInfo *)rewardInfo` Get reward detail by MVRewardAdInfo.
 
 * **Sample：**
 ```
